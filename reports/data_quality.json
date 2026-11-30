@@ -1,0 +1,145 @@
+{
+  "passed" : true,
+  "totalA" : 4812,
+  "acceptedA" : 4808,
+  "rejectedA" : 4,
+  "unreadableA" : 0,
+  "byTournament" : {
+    "2012-A" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2013-A" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2013-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2014-A" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2014-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2015-A" : {
+      "inA" : 167,
+      "accepted" : 165
+    },
+    "2015-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2016-A" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2016-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2017-A" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2017-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2018-A" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2018-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2019-A" : {
+      "inA" : 185,
+      "accepted" : 185
+    },
+    "2019-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    },
+    "2020-A" : {
+      "inA" : 171,
+      "accepted" : 171
+    },
+    "2020-C" : {
+      "inA" : 90,
+      "accepted" : 90
+    },
+    "2021-A" : {
+      "inA" : 171,
+      "accepted" : 171
+    },
+    "2021-C" : {
+      "inA" : 171,
+      "accepted" : 170
+    },
+    "2022-A" : {
+      "inA" : 171,
+      "accepted" : 171
+    },
+    "2022-C" : {
+      "inA" : 171,
+      "accepted" : 170
+    },
+    "2023-A" : {
+      "inA" : 170,
+      "accepted" : 170
+    },
+    "2023-C" : {
+      "inA" : 171,
+      "accepted" : 171
+    },
+    "2024-A" : {
+      "inA" : 170,
+      "accepted" : 170
+    },
+    "2024-C" : {
+      "inA" : 170,
+      "accepted" : 170
+    },
+    "2025-A" : {
+      "inA" : 169,
+      "accepted" : 169
+    },
+    "2025-C" : {
+      "inA" : 170,
+      "accepted" : 170
+    },
+    "2026-A" : {
+      "inA" : 157,
+      "accepted" : 157
+    },
+    "2026-C" : {
+      "inA" : 167,
+      "accepted" : 167
+    }
+  },
+  "byConfidence" : {
+    "CONFIRMED" : 4812,
+    "WARMUP" : 668
+  },
+  "bySources" : {
+    "A+B" : 495,
+    "A+B+E" : 1958,
+    "A+E" : 2352,
+    "B+C" : 4,
+    "B+E" : 3,
+    "E" : 668
+  },
+  "byReason" : {
+    "(fuera de A) NO_SECOND_SOURCE" : 1,
+    "ADMINISTRATIVE" : 2,
+    "SCORE_AND_DATE_MISMATCH" : 2
+  },
+  "conflicts" : 6,
+  "unknownTeams" : { },
+  "problems" : [ ]
+}

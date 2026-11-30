@@ -1,0 +1,24 @@
+# Secretos: nunca subir
+config/local.properties
+*.local.properties
+.env
+
+# Datos descargados (no se redistribuyen) y resultados locales
+data/raw/
+data/processed/
+data/live/
+data/picks/
+models/
+logs/
+*.lock
+
+# Compilacion e IDE
+target/
+.idea/
+.vscode/
+*.class
+*.iml
+
+# Resultados por partido: no se redistribuyen (el resumen si se publica)
+reports/test.json
+reports/history/test-final.json

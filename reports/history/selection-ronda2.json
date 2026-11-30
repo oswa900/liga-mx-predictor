@@ -1,0 +1,139 @@
+{
+  "createdAt" : "2026-11-30T20:52:59.126314300Z",
+  "dataSha256" : "452d0f4c04052fce4aa31b609cfd791392b6513374cb931b0678aaa6b7ffb4b6",
+  "dataEnd" : "2025-12-14",
+  "validation" : [ "2024-A", "2025-C", "2025-A" ],
+  "test" : [ "2026-C", "2026-A" ],
+  "dixonColes" : {
+    "halfLifeDays" : 180.0,
+    "teamSd" : 0.5,
+    "homeSd" : 0.08
+  },
+  "members" : [ {
+    "algorithm" : "FREQUENCY",
+    "features" : "",
+    "years" : 7.0,
+    "halfLife" : 0.0,
+    "p1" : 0.0,
+    "p2" : 0.0
+  }, {
+    "algorithm" : "ELO",
+    "features" : "elo",
+    "years" : 7.0,
+    "halfLife" : 0.0,
+    "p1" : 0.05,
+    "p2" : 10.0
+  }, {
+    "algorithm" : "DIXON_COLES",
+    "features" : "",
+    "years" : 0.0,
+    "halfLife" : 0.0,
+    "p1" : 0.0,
+    "p2" : 0.0
+  }, {
+    "algorithm" : "NAIVE_BAYES",
+    "features" : "strength",
+    "years" : 7.0,
+    "halfLife" : 0.0,
+    "p1" : 20.0,
+    "p2" : 0.0
+  }, {
+    "algorithm" : "LOGISTIC",
+    "features" : "strength",
+    "years" : 7.0,
+    "halfLife" : 0.0,
+    "p1" : 0.1,
+    "p2" : 30.0
+  }, {
+    "algorithm" : "KNN",
+    "features" : "strength",
+    "years" : 7.0,
+    "halfLife" : 0.0,
+    "p1" : 100.0,
+    "p2" : 0.0
+  }, {
+    "algorithm" : "RANDOM_FOREST",
+    "features" : "full_extra",
+    "years" : 7.0,
+    "halfLife" : 0.0,
+    "p1" : 6.0,
+    "p2" : 20.0
+  }, {
+    "algorithm" : "XGBOOST",
+    "features" : "full_extra",
+    "years" : 0.0,
+    "halfLife" : 2.0,
+    "p1" : 2.0,
+    "p2" : 160.0
+  } ],
+  "weights" : [ 0.11475774372420836, 0.12410018977512048, 0.12450480690566888, 0.13153110280180325, 0.12963596516961529, 0.12446028570248555, 0.1255456497968495, 0.12546425612424816 ],
+  "temperatures" : {
+    "FREQUENCY" : 0.7605966932340249,
+    "ELO" : 0.8046003033513489,
+    "DIXON_COLES" : 0.8451358678839108,
+    "NAIVE_BAYES" : 2.7849197379871033,
+    "LOGISTIC" : 0.8895497266742751,
+    "KNN" : 0.803701920768139,
+    "RANDOM_FOREST" : 0.754184264443735,
+    "XGBOOST" : 0.8328262628577832,
+    "ENSEMBLE" : 0.8122362478700986
+  },
+  "chosen" : "LOGISTIC",
+  "marketCoef" : [ 0.33438780259439227, 0.883051659171997 ],
+  "useMarket" : true,
+  "baseRates" : {
+    "HOME" : 0.4447334200260078,
+    "DRAW" : 0.2683138274815778,
+    "AWAY" : 0.28695275249241436,
+    "HOME_OR_DRAW" : 0.7130472475075856,
+    "HOME_OR_AWAY" : 0.7316861725184222,
+    "DRAW_OR_AWAY" : 0.5552665799739922,
+    "OVER_1_5" : 0.7524924143909839,
+    "UNDER_1_5" : 0.24750758560901603,
+    "OVER_2_5" : 0.5006501950585176,
+    "UNDER_2_5" : 0.49934980494148246,
+    "OVER_3_5" : 0.2787169484178587,
+    "UNDER_3_5" : 0.7212830515821413,
+    "BTTS_YES" : 0.5439965322930213,
+    "BTTS_NO" : 0.45600346770697875
+  },
+  "rules" : {
+    "RESULT" : {
+      "threshold" : 0.65,
+      "validation" : {
+        "cases" : 112,
+        "hits" : 84
+      },
+      "test" : null,
+      "status" : "ACTIVE"
+    },
+    "DOUBLE_CHANCE" : {
+      "threshold" : 0.65,
+      "validation" : {
+        "cases" : 389,
+        "hits" : 317
+      },
+      "test" : null,
+      "status" : "ACTIVE"
+    },
+    "GOALS" : {
+      "threshold" : 0.65,
+      "validation" : {
+        "cases" : 249,
+        "hits" : 190
+      },
+      "test" : null,
+      "status" : "ACTIVE"
+    },
+    "BTTS" : {
+      "threshold" : 0.65,
+      "validation" : {
+        "cases" : 23,
+        "hits" : 15
+      },
+      "test" : null,
+      "status" : "DISABLED"
+    }
+  },
+  "valueMargin" : 0.05
+}
