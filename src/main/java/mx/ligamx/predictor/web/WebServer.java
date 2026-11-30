@@ -52,7 +52,9 @@ public class WebServer {
         server.get("/api/today", ctx -> ctx.json(app.today()));
         server.get("/api/teams", ctx -> ctx.json(app.teams().all().stream()
                 .sorted(Comparator.comparing(TeamResolver.Team::name))
-                .map(t -> Map.of("id", t.id(), "name", t.name())).toList()));
+                .map(t -> Map.of("id", t.id(), "name", t.name(), "abbr", t.abbr(), "color1", t.color1(),
+                        "color2", t.color2())).toList()));
+        server.get("/api/standings", ctx -> ctx.json(app.standings()));
         server.post("/api/predict", this::predict);
         server.get("/api/history", ctx -> ctx.json(app.history()));
         server.get("/api/performance", ctx -> file(ctx, paths.reports().resolve("test.json")));

@@ -81,13 +81,14 @@ public class AppService {
      */
     public record MatchView(Upcoming match, String homeName, String awayName, PredictionService.Result prediction,
                             EventOdds odds, boolean oddsFresh, String bestBookmaker, Double bestOdds,
-                            List<TotalValue> totalValues, String error) {}
+                            List<TotalValue> totalValues, String error, LeagueView.Context context) {}
 
     public record PlayedView(LocalDate date, String homeName, String awayName, int homeGoals, int awayGoals,
                              boolean provisional) {}
 
     public record TodayView(Instant now, LocalDate today, boolean live, String liveNote, List<String> paused,
-                            List<MatchView> matches, List<PlayedView> played, List<MatchView> upcoming) {}
+                            List<MatchView> matches, List<PlayedView> played, List<MatchView> upcoming,
+                            List<LeagueView.Result> recent) {}
 
     /** Estadísticas del historial real. {@code expected} = probabilidad media que se había publicado. */
     public record LedgerStats(Kind kind, int settled, int hits, Double expected, int withOdds, Double roi) {}
@@ -220,6 +221,8 @@ public class AppService {
         }
         List<String> known = live.scores().items().stream().map(LiveData.Score::eventId).toList();
         List<Instant> pending = new ArrayList<>(seen().values().stream().filter(e -> !known.contains(e.id()))
+                // Una hora provisional no indica cuándo termina el partido: gastaría créditos sin motivo.
+                .filter(e -> !Schedule.placeholder(e.kickoff()))
                 .map(Event::kickoff).toList());
         // También los resultados de Wikipedia sin confirmar, aunque la app no estuviera abierta antes del partido.
         List<LiveData.Score> saved = live.scores().items();
@@ -397,6 +400,7 @@ public class AppService {
         }
         String home = teams.team(u.home()).name();
         String away = teams.team(u.away()).name();
+        LeagueView.Context context = LeagueView.context(l.matches(), u.home(), u.away());
         try {
             PredictionService.Result r = l.predictions().predict(new MatchContext(u.tournament(), u.date(), u.home(),
                     u.away(), u.stage(), u.matchday(), u.leg(), null), odds == null ? null : odds.average(), fresh,
@@ -406,9 +410,9 @@ public class AppService {
                 best = odds.best().get(r.value().market().ordinal());
             }
             return new MatchView(u, home, away, r, odds, fresh, best == null ? null : best.bookmaker(),
-                    best == null ? null : best.price(), totals(r, odds, fresh), null);
+                    best == null ? null : best.price(), totals(r, odds, fresh), null, context);
         } catch (IllegalArgumentException | IllegalStateException e) {
-            return new MatchView(u, home, away, null, odds, fresh, null, null, List.of(), e.getMessage());
+            return new MatchView(u, home, away, null, odds, fresh, null, null, List.of(), e.getMessage(), context);
         }
     }
 
@@ -459,7 +463,13 @@ public class AppService {
         boolean isLive = liveAvailable(now);
         String note = isLive ? "" : api == null ? "Sin clave de The Odds API: datos de respaldo, no en vivo"
                 : "The Odds API no está disponible: datos de respaldo, no en vivo";
-        return new TodayView(now, today, isLive, note, paused, current, played, upcoming);
+        return new TodayView(now, today, isLive, note, paused, current, played, upcoming,
+                LeagueView.recent(l.matches(), 8));
+    }
+
+    public LeagueView.Standings standings() throws IOException {
+        reloadIfChanged();
+        return LeagueView.standings(loaded().matches());
     }
 
     /** Predicción manual: no entra en el historial. */

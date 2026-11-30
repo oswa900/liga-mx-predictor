@@ -32,7 +32,7 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-@Command(name = "ligamx", mixinStandardHelpOptions = true, version = "1.0.0",
+@Command(name = "ligamx", mixinStandardHelpOptions = true, scope = CommandLine.ScopeType.INHERIT, version = "1.0.0",
         description = "Predictor de Liga MX", subcommands = {Main.Download.class, Main.Clean.class, Main.Validate.class,
                 Main.Test.class, Main.Train.class, Main.Today.class, Main.Update.class,
                 Main.Predict.class, Main.Serve.class, Main.Rollback.class})

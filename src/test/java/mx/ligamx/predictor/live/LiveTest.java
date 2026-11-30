@@ -241,6 +241,35 @@ class LiveTest {
     }
 
     @Test
+    void duplicateApiEventsBecomeOneConfirmedMatch() {
+        // Respuesta real del 30/11/2026: dos partidos repetidos, con hora provisional y con la real.
+        List<LiveData.Event> events = List.of(
+                new LiveData.Event("p1", Instant.parse("2026-12-02T00:00:00Z"), "toluca", "cruzazul"),
+                new LiveData.Event("p2", Instant.parse("2026-12-02T00:00:00Z"), "monterrey", "guadalajara"),
+                new LiveData.Event("r1", Instant.parse("2026-12-03T02:00:00Z"), "toluca", "cruzazul"),
+                new LiveData.Event("r2", Instant.parse("2026-12-04T03:00:00Z"), "monterrey", "guadalajara"),
+                new LiveData.Event("r3", Instant.parse("2026-12-07T02:07:00Z"), "guadalajara", "monterrey"));
+        List<RawMatch> wiki = List.of(
+                wiki("2026-12-02", LocalTime.of(20, 0), "toluca", "cruzazul", Status.SCHEDULED),
+                wiki("2026-12-03", LocalTime.of(21, 0), "monterrey", "guadalajara", Status.SCHEDULED),
+                wiki("2026-12-06", LocalTime.of(20, 7), "guadalajara", "monterrey", Status.SCHEDULED));
+        var s = Schedule.build(wiki, events, List.of(), true, NOW);
+        assertEquals(List.of("r1", "r2", "r3"), s.stream().map(Schedule.Upcoming::eventId).toList());
+        assertTrue(s.stream().allMatch(u -> u.status() == TimeStatus.CONFIRMED));
+        // Sin Wikipedia tampoco se duplica, y no se da por confirmado.
+        var alone = Schedule.build(List.of(), events, List.of(), true, NOW);
+        assertEquals(3, alone.size());
+        assertTrue(alone.stream().allMatch(u -> u.status() == TimeStatus.UNCONFIRMED));
+    }
+
+    @Test
+    void sameTeamsWeeksApartAreDifferentMatches() {
+        var events = List.of(event("2026-12-03T02:00:00Z", "toluca", "atlas"),
+                event("2026-12-13T02:00:00Z", "toluca", "atlas"));
+        assertEquals(2, Schedule.unique(events, List.of()).size());
+    }
+
+    @Test
     void unknownStageStaysUnconfirmedAndNoMatchesIsValid() {
         var only = Schedule.build(List.of(), List.of(event("2026-12-03T02:00:00Z", "toluca", "atlas")), List.of(),
                 true, NOW);

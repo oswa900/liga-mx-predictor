@@ -1,29 +1,29 @@
-id,name,zone
-america,América,America/Mexico_City
-atlante,Atlante,America/Mexico_City
-atlas,Atlas,America/Mexico_City
-chiapas,Chiapas FC,America/Mexico_City
-cruzazul,Cruz Azul,America/Mexico_City
-dorados,Dorados de Sinaloa,America/Mazatlan
-guadalajara,Guadalajara,America/Mexico_City
-jaguares,Jaguares de Chiapas,America/Mexico_City
-juarez,FC Juárez,America/Ciudad_Juarez
-leon,León,America/Mexico_City
-leonesnegros,Leones Negros,America/Mexico_City
-lobos,Lobos BUAP,America/Mexico_City
-mazatlan,Mazatlán FC,America/Mazatlan
-monterrey,Monterrey,America/Monterrey
-morelia,Monarcas Morelia,America/Mexico_City
-necaxa,Necaxa,America/Mexico_City
-pachuca,Pachuca,America/Mexico_City
-puebla,Puebla,America/Mexico_City
-pumas,Pumas UNAM,America/Mexico_City
-queretaro,Querétaro,America/Mexico_City
-sanluis,Atlético de San Luis,America/Mexico_City
-sanluisfc,San Luis FC (hasta 2013),America/Mexico_City
-santos,Santos Laguna,America/Monterrey
-tecos,Estudiantes Tecos,America/Mexico_City
-tigres,Tigres UANL,America/Monterrey
-tijuana,Tijuana,America/Tijuana
-toluca,Toluca,America/Mexico_City
-veracruz,Veracruz,America/Mexico_City
+id,name,zone,abbr,color1,color2
+america,América,America/Mexico_City,AME,#f5dd4b,#0b2a5b
+atlante,Atlante,America/Mexico_City,ATE,#7a1533,#12408f
+atlas,Atlas,America/Mexico_City,ATS,#b3121d,#15171a
+chiapas,Chiapas FC,America/Mexico_City,CHI,#e8731a,#15171a
+cruzazul,Cruz Azul,America/Mexico_City,CAZ,#0a3fa0,#ffffff
+dorados,Dorados de Sinaloa,America/Mazatlan,DOR,#c9a227,#ffffff
+guadalajara,Guadalajara,America/Mexico_City,GDL,#c8102e,#ffffff
+jaguares,Jaguares de Chiapas,America/Mexico_City,JAG,#e8731a,#1d7a3a
+juarez,FC Juárez,America/Ciudad_Juarez,JUA,#2f8f2e,#15171a
+leon,León,America/Mexico_City,LEO,#0b7a3b,#ffffff
+leonesnegros,Leones Negros,America/Mexico_City,LNG,#15171a,#b3121d
+lobos,Lobos BUAP,America/Mexico_City,LOB,#12408f,#ffffff
+mazatlan,Mazatlán FC,America/Mazatlan,MAZ,#5b2a86,#ffffff
+monterrey,Monterrey,America/Monterrey,MTY,#0b1f41,#ffffff
+morelia,Monarcas Morelia,America/Mexico_City,MOR,#f2c300,#b3121d
+necaxa,Necaxa,America/Mexico_City,NEC,#d0021b,#ffffff
+pachuca,Pachuca,America/Mexico_City,PAC,#1d3c8f,#ffffff
+puebla,Puebla,America/Mexico_City,PUE,#ffffff,#1f5fbf
+pumas,Pumas UNAM,America/Mexico_City,PUM,#0b2240,#c9a227
+queretaro,Querétaro,America/Mexico_City,QRO,#1a4fa3,#15171a
+sanluis,Atlético de San Luis,America/Mexico_City,ASL,#c8102e,#12305f
+sanluisfc,San Luis FC (hasta 2013),America/Mexico_City,SLP,#12408f,#f2c300
+santos,Santos Laguna,America/Monterrey,SAN,#00713d,#ffffff
+tecos,Estudiantes Tecos,America/Mexico_City,TEC,#b3121d,#ffffff
+tigres,Tigres UANL,America/Monterrey,TIG,#f6a800,#0a3fa0
+tijuana,Tijuana,America/Tijuana,TIJ,#c8102e,#15171a
+toluca,Toluca,America/Mexico_City,TOL,#b5121b,#ffffff
+veracruz,Veracruz,America/Mexico_City,VER,#c8102e,#12408f

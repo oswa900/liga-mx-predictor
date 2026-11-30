@@ -1,65 +1,87 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Predictor Liga MX</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <h1>Predictor Liga MX</h1>
-      <p id="updated" class="muted">Probabilidades a 90 minutos</p>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="mark" href="#today">Predictor<span>Liga MX</span></a>
+      <nav aria-label="Secciones">
+        <a href="#today">Partidos</a>
+        <a href="#table">Tabla</a>
+        <a href="#manual">Simulador</a>
+        <a href="#history">Historial</a>
+        <a href="#performance">Rendimiento</a>
+        <a href="#data">Datos</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" type="button">Modo oscuro</button>
+        <button id="refresh" type="button">Actualizar</button>
+      </div>
     </div>
-    <button id="refresh" type="button" class="primary">Actualizar ahora</button>
-    <nav aria-label="Secciones">
-      <button type="button" data-tab="today">Hoy</button>
-      <button type="button" data-tab="manual">Predicción manual</button>
-      <button type="button" data-tab="history">Historial</button>
-      <button type="button" data-tab="performance">Rendimiento</button>
-      <button type="button" data-tab="data">Datos</button>
-    </nav>
   </header>
 
-  <main>
-    <p id="message" class="notice" role="status" hidden></p>
-    <section id="today"></section>
+  <div class="ticker" role="region" aria-label="Últimos resultados y próximos partidos" tabindex="0">
+    <div class="wrap" id="ticker"></div>
+  </div>
+
+  <main class="wrap">
+    <p id="message" class="message" role="status" hidden></p>
+    <section id="today" hidden></section>
+    <section id="match" hidden></section>
+    <section id="table" hidden></section>
     <section id="manual" hidden>
-      <h2>Predicción manual</h2>
-      <p class="muted">No se guarda en el historial. Los resultados son a 90 minutos más compensación.</p>
-      <form id="form">
-        <label>Local <select name="home" required></select></label>
-        <label>Visitante <select name="away" required></select></label>
-        <label>Fecha <input type="date" name="date" required></label>
-        <label>Fase
-          <select name="stage">
-            <option value="REGULAR">Temporada regular</option>
-            <option value="PLAYIN">Play-in o repechaje</option>
-            <option value="QUARTERFINAL">Cuartos de final</option>
-            <option value="SEMIFINAL">Semifinal</option>
-            <option value="FINAL">Final</option>
-          </select>
-        </label>
-        <label data-for="regular">Jornada (opcional) <input type="number" name="matchday" min="1" max="17"></label>
-        <label data-for="legs" hidden>Partido
-          <select name="leg"><option value="1">Ida</option><option value="2">Vuelta</option></select>
-        </label>
-        <label data-for="second" hidden>Goles del local en la ida
-          <input type="number" name="firstLegHome" min="0" max="20"></label>
-        <label data-for="second" hidden>Goles del visitante en la ida
-          <input type="number" name="firstLegAway" min="0" max="20"></label>
-        <fieldset>
-          <legend>Cuotas decimales actuales (opcional: las tres o ninguna)</legend>
-          <label>Local <input type="number" name="oddsHome" min="1.01" step="0.01"></label>
-          <label>Empate <input type="number" name="oddsDraw" min="1.01" step="0.01"></label>
-          <label>Visitante <input type="number" name="oddsAway" min="1.01" step="0.01"></label>
-        </fieldset>
-        <button type="submit" class="primary">Predecir</button>
-      </form>
-      <div id="manual-result" aria-live="polite"></div>
+      <div class="page-head">
+        <h1>Simulador</h1>
+        <p>Elige un partido y calcula sus probabilidades a 90 minutos. No se guarda en el historial.</p>
+      </div>
+      <div class="cols wide-aside">
+        <form id="form">
+          <div class="field-row">
+            <label>Local <select name="home" required></select></label>
+            <label>Visitante <select name="away" required></select></label>
+          </div>
+          <div class="field-row">
+            <label>Fecha <input type="date" name="date" required></label>
+            <label>Fase
+              <select name="stage">
+                <option value="REGULAR">Fase regular</option>
+                <option value="PLAYIN">Play-in o repechaje</option>
+                <option value="QUARTERFINAL">Cuartos de final</option>
+                <option value="SEMIFINAL">Semifinal</option>
+                <option value="FINAL">Final</option>
+              </select>
+            </label>
+          </div>
+          <label data-for="regular">Jornada (opcional) <input type="number" name="matchday" min="1" max="17"></label>
+          <label data-for="legs" hidden>Partido
+            <select name="leg"><option value="1">Ida</option><option value="2">Vuelta</option></select>
+          </label>
+          <div class="field-row" data-for="second" hidden>
+            <label>Goles del local en la ida <input type="number" name="firstLegHome" min="0" max="20"></label>
+            <label>Goles del visitante en la ida <input type="number" name="firstLegAway" min="0" max="20"></label>
+          </div>
+          <fieldset>
+            <legend>Cuotas decimales actuales (opcional: las tres o ninguna)</legend>
+            <div class="field-row three">
+              <label>Local <input type="number" name="oddsHome" min="1.01" step="0.01"></label>
+              <label>Empate <input type="number" name="oddsDraw" min="1.01" step="0.01"></label>
+              <label>Visitante <input type="number" name="oddsAway" min="1.01" step="0.01"></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="solid">Calcular</button>
+        </form>
+        <div id="manual-result" aria-live="polite">
+          <p class="empty">El resultado aparecerá aquí.</p>
+        </div>
+      </div>
     </section>
     <section id="history" hidden></section>
     <section id="performance" hidden></section>
@@ -67,9 +89,12 @@
   </main>
 
   <footer>
-    <p><strong>Solo para mayores de 18 años.</strong> Son estimaciones estadísticas, sin garantía de acierto ni de
-      ganancias. Apostar puede hacerte perder dinero: hazlo con responsabilidad y nunca con dinero que necesites.</p>
-    <p class="muted">Fuentes: football-data.co.uk, openfootball (CC0), Wikipedia en español (CC BY-SA) y The Odds API.</p>
+    <div class="wrap foot">
+      <p><strong>Solo para mayores de 18 años.</strong> Las probabilidades son estimaciones, sin garantía de acierto ni
+        de ganancias. Apostar puede hacerte perder dinero: hazlo con responsabilidad y nunca con dinero que necesites.</p>
+      <p>Datos: football-data.co.uk, openfootball (CC0), Wikipedia en español (CC BY-SA) y The Odds API. Proyecto
+        independiente, sin relación con la Liga MX ni con los clubes.</p>
+    </div>
   </footer>
   <div id="tip" role="tooltip" hidden></div>
 </body>

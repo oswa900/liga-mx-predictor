@@ -43,6 +43,8 @@ public final class Schedule {
 
     private static final Duration TOLERANCE = Duration.ofMinutes(45);
     private static final int MAX_DAYS = 10;
+    /** Diferencia máxima entre dos registros de C del mismo partido. */
+    private static final Duration DUPLICATE = Duration.ofDays(5);
 
     private Schedule() {}
 
@@ -58,7 +60,7 @@ public final class Schedule {
         List<RawMatch> scheduled = wiki.stream().filter(r -> r.status() == RawMatch.Status.SCHEDULED).toList();
         record Item(String id, Instant kickoff, String home, String away, String source) {}
         List<Item> items = new ArrayList<>();
-        if (live) events.forEach(e -> items.add(new Item(e.id(), e.kickoff(), e.home(), e.away(), "C")));
+        if (live) unique(events, scheduled).forEach(e -> items.add(new Item(e.id(), e.kickoff(), e.home(), e.away(), "C")));
         else fixtures.forEach(f -> items.add(new Item(null, f.kickoff(), f.home(), f.away(), "D")));
 
         Set<RawMatch> used = new HashSet<>();
@@ -94,6 +96,38 @@ public final class Schedule {
                         .thenComparing(Upcoming::home)).toList();
     }
 
+    /**
+     * C puede publicar el mismo partido dos veces: con hora provisional y con la real. Entre registros del mismo
+     * local y visitante con pocos días de diferencia, descarta los provisionales si hay uno real; después conserva
+     * el más cercano a Wikipedia o, si no está ahí, el último.
+     */
+    static List<Event> unique(List<Event> events, List<RawMatch> scheduled) {
+        List<Event> sorted = new ArrayList<>(events);
+        sorted.sort(Comparator.comparing(Event::kickoff));
+        List<List<Event>> groups = new ArrayList<>();
+        for (Event e : sorted) {
+            List<Event> same = groups.stream().filter(g -> g.get(0).home().equals(e.home())
+                            && g.get(0).away().equals(e.away())
+                            && Duration.between(g.get(0).kickoff(), e.kickoff()).compareTo(DUPLICATE) <= 0)
+                    .findFirst().orElse(null);
+            if (same == null) groups.add(new ArrayList<>(List.of(e)));
+            else same.add(e);
+        }
+        List<Event> out = new ArrayList<>();
+        for (List<Event> g : groups) {
+            List<Event> real = g.stream().filter(e -> !placeholder(e.kickoff())).toList();
+            List<Event> options = real.isEmpty() ? g : real;
+            Instant wiki = scheduled.stream()
+                    .filter(r -> r.home().equals(g.get(0).home()) && r.away().equals(g.get(0).away()))
+                    .filter(r -> Math.abs(ChronoUnit.DAYS.between(r.date(),
+                            KickoffNormalizer.mexicoDate(g.get(0).kickoff()))) <= MAX_DAYS)
+                    .map(Schedule::kickoff).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+            out.add(wiki == null ? options.get(options.size() - 1) : options.stream()
+                    .min(Comparator.comparing(e -> Duration.between(wiki, e.kickoff()).abs())).orElseThrow());
+        }
+        return out;
+    }
+
     private static Upcoming merge(RawMatch b, Instant kickoff, String id, String source, List<RawMatch> wiki) {
         String sources = "B+" + source;
         Instant wikiKickoff = kickoff(b);
@@ -116,7 +150,7 @@ public final class Schedule {
     }
 
     /** C usa exactamente las 00:00 UTC cuando todavía no conoce la hora. */
-    static boolean placeholder(Instant kickoff) {
+    public static boolean placeholder(Instant kickoff) {
         return kickoff.atZone(java.time.ZoneOffset.UTC).toLocalTime().equals(LocalTime.MIDNIGHT);
     }
 

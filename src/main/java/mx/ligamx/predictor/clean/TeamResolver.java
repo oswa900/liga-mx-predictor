@@ -24,7 +24,8 @@ import org.apache.commons.csv.CSVRecord;
  * Un alias puede tener fechas de validez, porque algunas fuentes reutilizan un nombre para otra franquicia.
  */
 public class TeamResolver {
-    public record Team(String id, String name, ZoneId zone) {}
+    /** @param color1 color principal (#rrggbb); color2, secundario. Solo se usan en la web. */
+    public record Team(String id, String name, ZoneId zone, String abbr, String color1, String color2) {}
 
     private record Alias(String team, LocalDate from, LocalDate to) {
         boolean covers(LocalDate d) {
@@ -40,7 +41,8 @@ public class TeamResolver {
         CSVFormat csv = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).get();
         try (Reader r = Files.newBufferedReader(configDir.resolve("teams.csv"), StandardCharsets.UTF_8)) {
             for (CSVRecord c : csv.parse(r)) {
-                Team t = new Team(c.get("id"), c.get("name"), ZoneId.of(c.get("zone")));
+                Team t = new Team(c.get("id"), c.get("name"), ZoneId.of(c.get("zone")), c.get("abbr"),
+                        c.get("color1"), c.get("color2"));
                 teams.put(t.id(), t);
             }
         }
