@@ -1,5 +1,7 @@
 # Predictor Liga MX
 
+[![Pruebas](https://github.com/oswa900/liga-mx-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/oswa900/liga-mx-predictor/actions/workflows/ci.yml)
+
 Aplicación en Java que reúne y cruza resultados de Liga MX, compara varios modelos de machine learning y calcula
 probabilidades para los próximos partidos. Incluye una web local, comandos de consola y actualización automática.
 Solo usa fuentes de datos gratuitas.
